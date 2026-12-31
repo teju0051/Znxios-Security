@@ -16,6 +16,7 @@ import {
   Clock,
 } from "lucide-react";
 import { ScrambleText } from "./ui";
+import { siteConfig } from "@/lib/site-config";
 
 const SERVICES = [
   {
@@ -74,11 +75,11 @@ const PRODUCTS: ProductItem[] = [
     status: "live",
   },
   {
-    label: "Znxios AI Guard",
-    desc: "Automated prompt injection, jailbreak, and PII leakage tester for LLM endpoints.",
-    meta: "COMING SOON · AI SEC",
-    href: "#footer",
-    status: "soon",
+    label: "Znxios Shield (AI Guard)",
+    desc: "Real-time prompt injection firewall, jailbreak blocker, and PII redaction proxy for LLMs.",
+    meta: "LIVE · AI GUARDRAIL",
+    href: "/shield",
+    status: "live",
   },
   {
     label: "Znxios API Probe",
@@ -99,14 +100,19 @@ const NAV_LINKS = [
 
 const CMD_ACTIONS = [
   {
+    label: "Launch Znxios Shield (AI Guardrail & Prompt Proxy)",
+    href: "/shield",
+    type: "nav",
+  },
+  {
+    label: "Launch Znxios Recon (Attack Surface Scanner)",
+    href: "/recon",
+    type: "nav",
+  },
+  {
     label: "Launch AI Image Detector (Deepfake Forensics)",
     href: "https://pixvertesa.vercel.app",
     type: "external",
-  },
-  {
-    label: "Early Access: Znxios Recon & AI Guard",
-    href: "#footer",
-    type: "action",
   },
   { label: "View Pricing & Engagement Tiers", href: "/pricing", type: "nav" },
   {
@@ -125,12 +131,12 @@ const CMD_ACTIONS = [
   { label: "Request a Security Audit", href: "#footer", type: "action" },
   {
     label: "Emergency 24/7 Incident Response",
-    href: "mailto:ir@znxios.com",
+    href: `mailto:${siteConfig.irEmail}`,
     type: "urgent",
   },
 ];
 
-const PGP_FINGERPRINT = "4F9A 8C12 E07B 3D41 ZNXIOS 9920 11A4 B77E";
+const PGP_FINGERPRINT = siteConfig.pgpFingerprint;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -408,57 +414,89 @@ export function Navbar() {
                       </div>
 
                       <div className="divide-y divide-white/[0.06]">
-                        {PRODUCTS.map((product) =>
-                          product.external ? (
-                            <a
-                              key={product.label}
-                              href={product.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setOpenDropdown(null)}
-                              className="group block px-4 py-3.5 transition-colors hover:bg-violet-500/[0.08]"
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[14px] font-medium text-white">
-                                  {product.label}
-                                </span>
-                                <ExternalLink className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-400" />
-                              </div>
+                        {PRODUCTS.map((product) => {
+                          const isLive = product.status === "live";
 
-                              <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-400">
-                                {product.desc}
-                              </p>
+                          if (product.external) {
+                            return (
+                              <a
+                                key={product.label}
+                                href={product.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setOpenDropdown(null)}
+                                className="group block px-4 py-3.5 transition-colors hover:bg-violet-500/[0.08]"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[14px] font-medium text-white">
+                                    {product.label}
+                                  </span>
+                                  <ExternalLink className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-400" />
+                                </div>
 
-                              <div className="mt-2.5 flex items-center gap-2 font-mono text-[10px] tracking-wider text-violet-400">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                                <span>{product.meta}</span>
-                              </div>
-                            </a>
-                          ) : (
+                                <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-400">
+                                  {product.desc}
+                                </p>
+
+                                <div className="mt-2.5 flex items-center gap-2 font-mono text-[10px] tracking-wider text-violet-400">
+                                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                                  <span>{product.meta}</span>
+                                </div>
+                              </a>
+                            );
+                          }
+
+                          return (
                             <Link
                               key={product.label}
                               href={product.href}
                               onClick={() => setOpenDropdown(null)}
-                              className="group block px-4 py-3.5 transition-colors hover:bg-violet-500/[0.06]"
+                              className={`group block px-4 py-3.5 transition-colors ${
+                                isLive
+                                  ? "hover:bg-violet-500/[0.08]"
+                                  : "hover:bg-violet-500/[0.06]"
+                              }`}
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[14px] font-medium text-zinc-200 transition-colors group-hover:text-white">
+                                <span
+                                  className={`text-[14px] font-medium transition-colors ${
+                                    isLive
+                                      ? "text-white"
+                                      : "text-zinc-200 group-hover:text-white"
+                                  }`}
+                                >
                                   {product.label}
                                 </span>
-                                <Clock className="h-3.5 w-3.5 text-zinc-500 group-hover:text-violet-400" />
+                                {isLive ? (
+                                  <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-400" />
+                                ) : (
+                                  <Clock className="h-3.5 w-3.5 text-zinc-500 group-hover:text-violet-400" />
+                                )}
                               </div>
 
                               <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-400">
                                 {product.desc}
                               </p>
 
-                              <div className="mt-2.5 flex items-center gap-2 font-mono text-[10px] tracking-wider text-zinc-500 group-hover:text-violet-300">
-                                <span className="h-1.5 w-1.5 rounded-full bg-zinc-600 group-hover:bg-violet-400" />
+                              <div
+                                className={`mt-2.5 flex items-center gap-2 font-mono text-[10px] tracking-wider ${
+                                  isLive
+                                    ? "text-violet-400"
+                                    : "text-zinc-500 group-hover:text-violet-300"
+                                }`}
+                              >
+                                <span
+                                  className={`h-1.5 w-1.5 rounded-full ${
+                                    isLive
+                                      ? "bg-emerald-400"
+                                      : "bg-zinc-600 group-hover:bg-violet-400"
+                                  }`}
+                                />
                                 <span>{product.meta}</span>
                               </div>
                             </Link>
-                          ),
-                        )}
+                          );
+                        })}
                       </div>
                     </div>
                   </motion.div>
@@ -589,30 +627,36 @@ export function Navbar() {
                   Products
                 </p>
                 <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                  {PRODUCTS.map((product) =>
-                    product.external ? (
-                      <a
-                        key={product.label}
-                        href={product.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setMobileOpen(false)}
-                        className="flex items-start justify-between gap-4 py-3.5"
-                      >
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2 text-[15px] font-medium text-white">
-                            <span>{product.label}</span>
-                            <span className="font-mono text-[10px] text-emerald-400">
-                              {product.meta}
-                            </span>
+                  {PRODUCTS.map((product) => {
+                    const isLive = product.status === "live";
+
+                    if (product.external) {
+                      return (
+                        <a
+                          key={product.label}
+                          href={product.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-start justify-between gap-4 py-3.5"
+                        >
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2 text-[15px] font-medium text-white">
+                              <span>{product.label}</span>
+                              <span className="font-mono text-[10px] text-emerald-400">
+                                {product.meta}
+                              </span>
+                            </div>
+                            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                              {product.desc}
+                            </p>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                            {product.desc}
-                          </p>
-                        </div>
-                        <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-violet-400" />
-                      </a>
-                    ) : (
+                          <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-violet-400" />
+                        </a>
+                      );
+                    }
+
+                    return (
                       <Link
                         key={product.label}
                         href={product.href}
@@ -620,9 +664,17 @@ export function Navbar() {
                         className="flex items-start justify-between gap-4 py-3.5"
                       >
                         <div>
-                          <div className="flex flex-wrap items-center gap-2 text-[15px] font-medium text-zinc-200">
+                          <div
+                            className={`flex flex-wrap items-center gap-2 text-[15px] font-medium ${
+                              isLive ? "text-white" : "text-zinc-200"
+                            }`}
+                          >
                             <span>{product.label}</span>
-                            <span className="font-mono text-[10px] text-zinc-500">
+                            <span
+                              className={`font-mono text-[10px] ${
+                                isLive ? "text-emerald-400" : "text-zinc-500"
+                              }`}
+                            >
                               {product.meta}
                             </span>
                           </div>
@@ -630,10 +682,14 @@ export function Navbar() {
                             {product.desc}
                           </p>
                         </div>
-                        <Clock className="mt-1 h-4 w-4 shrink-0 text-zinc-500" />
+                        {isLive ? (
+                          <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-violet-400" />
+                        ) : (
+                          <Clock className="mt-1 h-4 w-4 shrink-0 text-zinc-500" />
+                        )}
                       </Link>
-                    ),
-                  )}
+                    );
+                  })}
                 </div>
               </div>
 

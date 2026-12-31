@@ -84,7 +84,7 @@ export const INTEL_POSTS = [
     tag: "Research",
     title: "2026 Enterprise Kubernetes Escape & eBPF Defense Field Guide",
     href: "/intel/kubernetes-escape-ebpf-defense",
-    image: "/intel_2.png",
+    image: "/banner.png",
   },
   {
     code: "DFIR-2026-09",
@@ -93,7 +93,7 @@ export const INTEL_POSTS = [
     title:
       "Dissecting Modern OAuth Token Theft Campaigns Targeting Cloud Engineering Teams",
     href: "/intel/oauth-token-theft-cloud-engineering",
-    image: "/intel_3.png",
+    image: "/intel_1.png",
   },
 ];
 

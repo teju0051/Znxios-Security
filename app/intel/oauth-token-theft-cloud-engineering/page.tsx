@@ -267,7 +267,7 @@ export default function OAuthTokenTheftDfirReportPage() {
       <section className="relative w-full overflow-hidden bg-[#09080e] pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
-            src="/intel_3.png"
+            src="/intel_1.png"
             alt="Dissecting Modern OAuth Token Theft Campaigns DFIR Report Backdrop"
             fill
             priority
@@ -296,6 +296,14 @@ export default function OAuthTokenTheftDfirReportPage() {
             <span className="text-zinc-200">DFIR Report</span>
             <span className="text-zinc-500">/</span>
             <span className="text-rose-400">DFIR-2026-09</span>
+            <span className="text-zinc-500">/</span>
+            <Link
+              href="/founder"
+              rel="author"
+              className="text-zinc-200 underline decoration-violet-400/50 underline-offset-4 transition-colors hover:text-violet-300"
+            >
+              By Tejas Sushil Shinde
+            </Link>
           </div>
 
           <h1 className="max-w-5xl text-balance text-[clamp(2rem,4.6vw,4.75rem)] font-light leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_6px_28px_rgba(9,8,14,0.85)]">

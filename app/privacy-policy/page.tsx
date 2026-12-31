@@ -560,7 +560,7 @@ export default function PrivacyPolicyPage() {
                     To exercise a data subject request, request our current
                     subprocessor list, or report a privacy concern, email{" "}
                     <a
-                      href="mailto: connect.znxios@gmail.com"
+                      href="mailto:connect.znxios@gmail.com"
                       className="font-medium text-[#6d28d9] underline decoration-violet-300 underline-offset-4 hover:text-[#7c3aed]"
                     >
                       connect.znxios@gmail.com

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ExternalLink, Mail } from "lucide-react";
+import { siteConfig, hasRealFounderName } from "@/lib/site-config";
 
 const SERVICE_LINKS = [
   { label: "Offensive Red Teaming", href: "/#capabilities" },
@@ -17,11 +18,17 @@ const COMPANY_LINKS = [
   { label: "Assurance & Compliance", href: "/#assurance" },
   { label: "Threat Intelligence", href: "/#intel" },
   { label: "About Znxios", href: "/#company" },
+  {
+    label: hasRealFounderName()
+      ? `Founder — ${siteConfig.founder.name}`
+      : "Founder",
+    href: "/founder",
+  },
   { label: "Responsible Disclosure", href: "/responsible-disclosure" },
 ];
 
-// Replace "#" with your LinkedIn company URL when ready
-const LINKEDIN_URL = "#";
+const LINKEDIN_URL =
+  siteConfig.socials.linkedin || siteConfig.founder.socials.linkedin;
 
 export function Footer() {
   return (
@@ -114,24 +121,26 @@ export function Footer() {
               <ul className="flex flex-col gap-3 text-sm text-zinc-300">
                 <li>
                   <a
-                    href="mailto: connect.znxios@gmail.com"
+                    href={`mailto:${siteConfig.contactEmail}`}
                     className="inline-flex items-center gap-2 font-mono text-xs text-zinc-200 transition-colors hover:text-violet-300"
                   >
                     <Mail className="h-3.5 w-3.5 text-violet-400" />
-                    <span> connect.znxios@gmail.com</span>
+                    <span>{siteConfig.contactEmail}</span>
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={LINKEDIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition-colors hover:text-white"
-                  >
-                    <span>LinkedIn</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
-                  </a>
-                </li>
+                {LINKEDIN_URL && (
+                  <li>
+                    <a
+                      href={LINKEDIN_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                    >
+                      <span>LinkedIn</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
@@ -143,7 +152,8 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="flex flex-col-reverse items-start justify-between gap-4 py-7 sm:flex-row sm:items-center">
           <p className="font-mono text-xs text-zinc-500">
-            &copy; 2026 Znxios Security · Operated under T-Service Global
+            &copy; 2026 Znxios Security · Owned by T-Service Group · Managed by
+            Zen-Tech India &amp; International · Singapore CBD
           </p>
 
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500">

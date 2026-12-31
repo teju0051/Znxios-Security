@@ -566,7 +566,7 @@ export default function TermsAndConditionsPage() {
                     For legal notices, licensing inquiries, or contract review,
                     contact{" "}
                     <a
-                      href="mailto: connect.znxios@gmail.com"
+                      href="mailto:connect.znxios@gmail.com"
                       className="font-medium text-[#6d28d9] underline decoration-violet-300 underline-offset-4 hover:text-[#7c3aed]"
                     >
                       connect.znxios@gmail.com

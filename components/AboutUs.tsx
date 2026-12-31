@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ScrambleText, SectionLabel } from "./ui";
+import { siteConfig, hasRealFounderName } from "@/lib/site-config";
 
 // Replace with your local team photo in public/images/znxis-team.jpg
 const TEAM_IMAGE = "/team.png";
@@ -12,7 +14,8 @@ const PILLARS = [
   {
     index: "01",
     label: "Origin",
-    value: "Founded 13 September 2025 under T-Service Global",
+    value:
+      "Founded 13 September 2025 by Tejas Sushil Shinde · Owned by T-Service Group",
   },
   {
     index: "02",
@@ -95,11 +98,25 @@ export function AboutUs() {
                   13th September 2025
                 </span>{" "}
                 by{" "}
+                <Link
+                  href="/founder"
+                  className="font-medium text-violet-200 underline decoration-violet-400/40 underline-offset-4 transition-colors hover:text-white"
+                >
+                  Mr. Tejas Sushil Shinde
+                </Link>{" "}
+                (CEO of Zen-Tech India, Director &amp; Board Member at T-Service
+                Group Global), owned by{" "}
                 <span className="font-medium text-zinc-100">
-                  T-Service Global
+                  T-Service Group
+                </span>{" "}
+                and managed by{" "}
+                <span className="font-medium text-zinc-100">
+                  Zen-Tech India &amp; International
                 </span>
-                , Znxios is a specialized cybersecurity consultancy focused on
-                defending modern infrastructure against real adversaries.
+                , Znxios is a specialized cybersecurity consultancy
+                headquartered in Singapore Central Business District (CBD),
+                focused on defending modern infrastructure against real
+                adversaries.
               </p>
               <p>
                 We pair deep offensive research with hands-on systems
@@ -135,6 +152,17 @@ export function AboutUs() {
                 <span>View Capabilities</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
+              <Link
+                href="/founder"
+                className="inline-flex h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-zinc-400 underline decoration-white/20 underline-offset-4 transition-colors hover:text-violet-300 hover:decoration-violet-400"
+              >
+                <span>
+                  {hasRealFounderName()
+                    ? `Meet ${siteConfig.founder.name}`
+                    : "Founder Profile"}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </motion.div>
         </div>

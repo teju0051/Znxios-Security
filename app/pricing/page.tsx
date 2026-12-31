@@ -62,8 +62,8 @@ const NICHE_ICONS: Record<
 
 const BILLING_FAQS = [
   {
-    q: "Why does 'Zen-Tech International' appear on my bill or Razorpay checkout?",
-    a: "All payments and invoices are handled by our official partner, Zen-Tech International. Seeing their name at checkout or on your bank statement is completely normal.",
+    q: "Why does 'Zen-Tech India & International' appear on my bill or Razorpay checkout?",
+    a: "All payments and invoices are handled by our official partner, Zen-Tech India & International. Seeing their name at checkout or on your bank statement is completely normal.",
   },
   {
     q: "Why is a small payment gateway fee + 18% GST added at checkout?",
@@ -75,7 +75,7 @@ const BILLING_FAQS = [
   },
   {
     q: "What payment methods are accepted inside Razorpay?",
-    a: "Through Zen-Tech International's Razorpay gateway, you can pay via UPI, NetBanking, Debit/Credit Cards, corporate cards, and international cards (USD).",
+    a: "Through Zen-Tech India & International's Razorpay gateway, you can pay via UPI, NetBanking, Debit/Credit Cards, corporate cards, and international cards (USD).",
   },
 ];
 
@@ -192,7 +192,7 @@ export default function PricingPage() {
         key: publicKey,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "Zen-Tech International",
+        name: "Zen-Tech India & International",
         description: `${orderData.planName} (${
           billingCycle === "yearly" ? "Yearly · 30% Off" : "Monthly"
         }) + Gateway Fee & GST`,
@@ -341,14 +341,14 @@ export default function PricingPage() {
                 >
                   Payments via{" "}
                   <span className="bg-gradient-to-r from-white via-violet-200 to-violet-400 bg-clip-text text-transparent">
-                    Zen-Tech International
+                    Zen-Tech India & International
                   </span>
                 </h2>
 
                 <p className="mt-3 text-sm leading-relaxed text-zinc-300">
                   All payments are handled by our official partner,{" "}
                   <strong className="font-semibold text-white">
-                    Zen-Tech International
+                    Zen-Tech India & International
                   </strong>
                   . You will see this name at billing and on your invoice please
                   don&apos;t be confused, they manage all payments for us.
@@ -470,7 +470,7 @@ export default function PricingPage() {
                     fee goes to us. Payments are processed under our official
                     partner{" "}
                     <strong className="font-medium text-white">
-                      Zen-Tech International
+                      Zen-Tech India & International
                     </strong>
                     .
                   </p>
@@ -602,7 +602,7 @@ export default function PricingPage() {
               </h3>
               <p className="mt-2 text-sm text-zinc-300">
                 Our senior team will email your Mutual NDA and kickoff link
-                shortly. Invoice issued by Zen-Tech International.
+                shortly. Invoice issued by Zen-Tech India & International.
               </p>
 
               <dl className="mt-5 space-y-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 font-mono text-xs">
@@ -758,7 +758,7 @@ export default function PricingPage() {
               <span>
                 All payments are billed securely via Razorpay by our partner{" "}
                 <strong className="font-medium text-white">
-                  Zen-Tech International
+                  Zen-Tech India & International
                 </strong>
                 . Standard gateway fee + 18% GST applies at checkout.
               </span>
@@ -1133,7 +1133,7 @@ export default function PricingPage() {
                     All Razorpay payments and invoices are handled by our
                     partner,{" "}
                     <strong className="font-semibold text-[#09080e]">
-                      Zen-Tech International
+                      Zen-Tech India & International
                     </strong>
                     . Yearly plans automatically apply 30% off at checkout.
                   </p>
