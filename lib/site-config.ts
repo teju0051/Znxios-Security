@@ -119,7 +119,7 @@ export const siteConfig = {
   // ── 7. SEARCH ENGINE VERIFICATION CODES ──────────────────────────────────
   // Paste token only (the content="..." value) once you register on Google Search Console
   verification: {
-    google: "",
+    google: "DLOOL8SWInqGRojutZnHiTzVa4WrvSlU5bPDEC5mu-w",
     bing: "",
   },
 
